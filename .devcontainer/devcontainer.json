@@ -1,0 +1,35 @@
+{
+	"name": "Personal Hub API",
+	"dockerComposeFile": "../docker-compose.yaml",
+	"service": "apicontainer",
+	"workspaceFolder": "/workspace",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-python.vscode-pylance",
+				"charliermarsh.ruff",
+				"ms-azuretools.vscode-docker"
+			]
+		},
+		"settings": {
+			"python.defaultInterpreterPath": "/usr/local/bin/python", //python interpreter
+			"python.testing.pytestEnabled": true,
+			"editor.formatOnSave": true,
+			"editor.codeActionsOnSave": {
+				"source.fixAll.ruff": "explicit"
+			},
+			"[python]": {
+				"editor.defaultFormatter": "charliermarsh.ruff"
+			}
+		}
+	},
+	// Ports that VS Code will forward to your machine
+	"forwardPorts": [
+		8000
+	],
+	// Command executed the first time VS Code connects
+	"postCreateCommand": "pip install -r requirements.txt",
+	// User inside the container
+	"remoteUser": "root"
+}

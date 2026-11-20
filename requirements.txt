@@ -1,0 +1,14 @@
+# ───── API ─────
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+gunicorn==23.0.0
+
+# ───── Configuration ─────
+python-dotenv==1.0.1
+pydantic-settings==2.7.1
+
+# ───── Bata base ─────
+asyncpg==0.30.0
+
+# ───── Logging ─────
+colorlog==6.9.0

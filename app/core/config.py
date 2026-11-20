@@ -1,0 +1,38 @@
+import os
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ENV_STATE = os.getenv("ENV_STATE", "dev")
+
+
+class BaseConfig(BaseSettings):
+    ENV_STATE: str = "dev"
+    model_config = SettingsConfigDict(
+        env_file=f".env.{ENV_STATE}", extra="ignore", case_sensitive=False
+    )
+
+
+class GeneralConfig(BaseConfig):
+    LOG_LEVEL: str = "DEBUG"
+    APP_NAME: str = "Personal Hub"
+
+
+class SupaBaseConfig(BaseConfig):
+    SUPABASE_DATABASE_URL: str = ""
+    SUPABASE_URL: str = ""
+    SUPABASE_KEY: str = ""
+
+
+@lru_cache
+def get_config() -> GeneralConfig:
+    return GeneralConfig()
+
+
+@lru_cache
+def get_config_supabase() -> SupaBaseConfig:
+    return SupaBaseConfig()
+
+
+config = get_config()
+supabase_config = get_config_supabase()

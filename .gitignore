@@ -1,0 +1,53 @@
+# .gitignore - Files Git should IGNORE
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Tools (pytest, ruff, mypy)
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Catalyst build artifacts
+.build/
+.catalystrc.local
+
+# Environment variables (NEVER commit credentials)
+.env
+.env.local
+.env.*
+!.env.example
+
+# Editor configuration
+.idea/
+.vscode/
+*.swp
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
