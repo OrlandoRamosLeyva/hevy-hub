@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import config
 from app.routers.health import router as health_router
+from app.routers.measurments import router as measurment_router
 from app.utils.logs import setup_logger
 
 from .core.database import db
@@ -103,6 +104,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 # 6) Routers
 # ─────────────────────────────────────────────────────────────
 app.include_router(health_router)
+app.include_router(measurment_router)
 
 
 # ─────────────────────────────────────────────────────────────
