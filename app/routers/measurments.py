@@ -3,16 +3,16 @@ from typing import List
 
 from fastapi import APIRouter, HTTPException, Query
 
-from app.schemas.measurments import MeasurementCreate, MeasurementResponse
+from app.schemas.measurments import MeasurementResponse
 from app.services import measurments as service
 
 router = APIRouter(prefix="/measurements", tags=["Measurements"])
 
 
-@router.post("/", response_model=MeasurementResponse)
-async def create_or_update_measurement(data: MeasurementCreate):
-    """Create or update (UPSERT) a body measurement."""
-    result = await service.upsert_measurement(data)
+@router.post("/sync_full")
+async def create_or_update_all_exist_measurement():
+    """Sync all existing measurements."""
+    result = await service.upsert_n_measurement(all_registers=True)
     return result
 
 

@@ -3,6 +3,9 @@ from typing import Optional
 import asyncpg
 
 from app.core.config import supabase_config
+from app.utils.logs import setup_logger
+
+logger = setup_logger()
 
 
 class Database:
@@ -35,8 +38,11 @@ class Database:
 
     async def fetchrow(self, query: str, *args):
         """Execute a SELECT and return ONE row (or None)."""
+        logger.debug(f"Execitung queri: \n{query}")
         async with self._get_pool().acquire() as conn:
-            return await conn.fetchrow(query, *args)
+            row = await conn.fetchrow(query, *args)
+        logger.info(f"Query executed: {row}")
+        return row
 
     async def fetchval(self, query: str, *args):
         """Execute a SELECT and return a scalar value."""

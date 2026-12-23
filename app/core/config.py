@@ -24,6 +24,10 @@ class SupaBaseConfig(BaseConfig):
     SUPABASE_KEY: str = ""
 
 
+class HevyConfig(BaseConfig):
+    HEVY_API_KEY: str = ""
+
+
 @lru_cache
 def get_config() -> GeneralConfig:
     return GeneralConfig()
@@ -34,5 +38,11 @@ def get_config_supabase() -> SupaBaseConfig:
     return SupaBaseConfig()
 
 
+@lru_cache
+def get_config_hevy() -> HevyConfig:
+    return HevyConfig()
+
+
 config = get_config()
 supabase_config = get_config_supabase()
+hevy_config = get_config_hevy()
