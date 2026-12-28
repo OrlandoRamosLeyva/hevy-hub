@@ -5,8 +5,17 @@ import colorlog
 from app.core.config import config
 
 
+class OAuthAccessLogFilter(logging.Filter):
+    """Do not log callback URLs containing one-time OAuth credentials."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        return (
+            "/oauth/callback" not in record.getMessage()
+            and "/auth/hevy/callback" not in record.getMessage()
+        )
+
+
 def setup_logger():
-    logger = logging.getLogger()
     # Map string to logging constant
     log_level_map = {
         "DEBUG": logging.DEBUG,
@@ -44,5 +53,14 @@ def setup_logger():
         uvicorn_logger.handlers.clear()
         uvicorn_logger.addHandler(handler)
         uvicorn_logger.propagate = False
+
+    for name in ("uvicorn.access", "gunicorn.access"):
+        access_logger = logging.getLogger(name)
+        if not any(isinstance(f, OAuthAccessLogFilter) for f in access_logger.filters):
+            access_logger.addFilter(OAuthAccessLogFilter())
+
+    # HTTP debug logs can include sensitive third-party response headers.
+    for name in ("httpx", "httpcore"):
+        logging.getLogger(name).setLevel(logging.WARNING)
 
     return root_logger
