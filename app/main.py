@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import config
 from app.routers.health import router as health_router
+from app.routers.hevy_oauth import router as hevy_oauth_router
 from app.routers.measurments import router as measurment_router
 from app.utils.logs import setup_logger
 
@@ -105,6 +106,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 # ─────────────────────────────────────────────────────────────
 app.include_router(health_router)
 app.include_router(measurment_router)
+app.include_router(hevy_oauth_router)
 
 
 # ─────────────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 import os
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_STATE = os.getenv("ENV_STATE", "dev")
@@ -26,6 +27,9 @@ class SupaBaseConfig(BaseConfig):
 
 class HevyConfig(BaseConfig):
     HEVY_API_KEY: str = ""
+    HEVY_CLIENT_ID: str = ""
+    HEVY_CLIENT_SECRET: SecretStr = SecretStr("")
+    HEVY_REDIRECT_URI: str = "http://localhost:8000/oauth/callback"
 
 
 @lru_cache

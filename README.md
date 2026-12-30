@@ -117,6 +117,49 @@ curl -X POST http://localhost:8000/measurements/ \
 
 If a measurement already exists for the same date, the endpoint updates the provided fields.
 
+## Hevy OAuth (phase 1 — local test)
+
+This is the authorization-code proof of concept for Hevy Progress, an independent
+Hevy companion. It does not store tokens, read or modify workouts, or keep a
+connected session yet. The existing personal API-key client is unchanged.
+See the [Hevy authentication documentation](https://developers.hevy.com/authentication).
+
+1. Open your registered OAuth app in Hevy and register this exact redirect URI:
+   `http://localhost:8000/oauth/callback` (if Hevy accepts local HTTP).
+   For HTTPS deployments, configure and register the exact HTTPS callback instead.
+2. Add the following to your existing local `.env.dev`:
+
+   ```dotenv
+   ENV_STATE=dev
+   HEVY_CLIENT_ID=
+   HEVY_CLIENT_SECRET=
+   HEVY_REDIRECT_URI=http://localhost:8000/oauth/callback
+   ```
+
+   Fill in the ID and secret locally. Do not commit the file or copy tokens
+   into logs or screenshots.
+3. Rebuild and start using `docker compose up --build`.
+4. In the same browser (use the exact hostname in your redirect URI), open
+   [http://localhost:8000/auth/hevy/login](http://localhost:8000/auth/hevy/login).
+   Review and approve the permissions on Hevy's consent screen.
+5. Hevy redirects back to the callback. A successful exchange produces HTTP 200
+   with the message `Hevy OAuth exchange successful; tokens not retained`.
+   A 400 indicates a declined or invalid callback; 502 indicates an exchange failure;
+   503 indicates missing or invalid app configuration. Retry from the login URL,
+   not by reloading the callback. The alias `/auth/hevy/callback` is also accepted
+   if it exactly matches your configured redirect.
+
+The state cookie is signed and expires after ten minutes. The callback verifies
+it before posting the code to Hevy; the client secret and tokens stay server-side.
+The callback is excluded from application access logs. Configure any external
+proxy/platform logs not to capture callback query strings before public deployment.
+
+**Development only:** the exchange is validated and then the tokens are discarded.
+A future phase must securely persist the user ID and encrypted tokens, implement
+refresh rotation and disconnection, and protect existing personal measurement
+endpoints before deploying publicly. No database migration is needed for OAuth
+phase 1; the existing Supabase configuration is retained.
+
 ## Testing
 
 Run the existing tests inside the development container:
