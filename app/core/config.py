@@ -30,6 +30,7 @@ class HevyConfig(BaseConfig):
     HEVY_CLIENT_ID: str = ""
     HEVY_CLIENT_SECRET: SecretStr = SecretStr("")
     HEVY_REDIRECT_URI: str = "http://localhost:8000/oauth/callback"
+    HEVY_TOKEN_ENCRYPTION_KEY: SecretStr = SecretStr("")
 
 
 @lru_cache

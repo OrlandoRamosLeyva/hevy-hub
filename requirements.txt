@@ -15,3 +15,6 @@ colorlog==6.9.0
 
 # HTTP client
 httpx==0.28.1
+
+# encryption
+cryptography==51.0.1
