@@ -6,6 +6,9 @@ from fastapi.responses import JSONResponse, RedirectResponse, Response
 from app.clients.hevy_oauth import HevyOAuthClient, HevyOAuthError
 from app.core.config import hevy_config
 from app.services.hevy_oauth import STATE_TTL, create_state, verify_state
+from app.utils.logs import setup_logger
+
+logger = setup_logger()
 
 router = APIRouter(tags=["Hevy OAuth"])
 NO_STORE = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
@@ -104,7 +107,9 @@ async def callback(request: Request):
         return _result(400, "Missing authorization code")
 
     try:
-        await HevyOAuthClient(hevy_config).exchange_code(code)
+        token = await HevyOAuthClient(hevy_config).exchange_code(code)
+        logger.info(f"User {token.user_id} give authorization")
+
     except HevyOAuthError:
         return _result(502, "Could not exchange the Hevy authorization code")
 
