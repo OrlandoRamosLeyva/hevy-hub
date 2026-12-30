@@ -59,8 +59,4 @@ def setup_logger():
         if not any(isinstance(f, OAuthAccessLogFilter) for f in access_logger.filters):
             access_logger.addFilter(OAuthAccessLogFilter())
 
-    # HTTP debug logs can include sensitive third-party response headers.
-    for name in ("httpx", "httpcore"):
-        logging.getLogger(name).setLevel(logging.WARNING)
-
     return root_logger
